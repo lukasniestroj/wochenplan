@@ -1,0 +1,13 @@
+# Essensplan – keine Aufnahme in Suchmaschinen gewünscht.
+#
+# Hinweis: Suchmaschinen lesen robots.txt nur im Stamm einer Domain. Bei
+# GitHub Pages unter https://NAME.github.io/REPO/ liegt diese Datei unter
+# /REPO/robots.txt und wird deshalb von Crawlern nicht beachtet. Sie wirkt
+# erst, wenn das Repo unter einer eigenen Domain oder als NAME.github.io läuft.
+# Zuverlässig ausgeschlossen werden die Seiten über
+# <meta name="robots" content="noindex,nofollow"> auf jeder Seite.
+#
+# Die Bring!-Importseiten ruft Bring! nur auf Anfrage ab (kein Crawler).
+
+User-agent: *
+Disallow: /

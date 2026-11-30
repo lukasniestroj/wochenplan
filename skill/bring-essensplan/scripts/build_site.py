@@ -9,6 +9,7 @@ Schreibt in <repo-ordner>:
   <woche>/mo.html … so.html  Bring!-Importseiten je Tag (schema.org Recipe als JSON-LD)
   <woche>/einkauf.html    Wocheneinkauf ohne Vorräte als Pseudo-Rezept
   bring.html              Brückenseite: öffnet die Bring!-App (Android per Intent)
+  favicon.svg, apple-touch-icon.png
   .nojekyll
   index.html              Startseite mit allen Wochen und Rezepten (über build_index.py)
 
@@ -16,6 +17,7 @@ Die Bring!-Links (bring_url je Tag, einkauf_bring_url) setzt das Skript selbst.
 Mit --artefakt wird der Wochenplan zusätzlich an diesen Pfad geschrieben (zum Veröffentlichen als Artefakt).
 """
 import html
+import shutil
 import json
 import math
 import os
@@ -42,6 +44,8 @@ BRIDGE_HTML = r"""<!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>In Bring! öffnen</title>
 <style>
 body{font:17px/1.5 system-ui,sans-serif;max-width:520px;margin:0 auto;padding:32px 20px;background:#fbf8f3;color:#2b2620;text-align:center}
@@ -114,6 +118,7 @@ def page(title, ingredients, steps, minutes, note):
     body_steps = "".join(f"<li>{html.escape(x)}</li>" for x in steps)
     return f"""<!DOCTYPE html><html lang="de"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="{base}/favicon.svg" type="image/svg+xml">
 <title>{html.escape(title)}</title>
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False).replace("</", "<\\/")}</script>
 <style>body{{font:16px/1.5 system-ui,sans-serif;max-width:640px;margin:24px auto;padding:0 16px}}</style></head>
@@ -147,6 +152,8 @@ if artefakt:
 
 write(os.path.join(repo, "bring.html"), BRIDGE_HTML)
 write(os.path.join(repo, ".nojekyll"), "")
+for f in ("favicon.svg", "apple-touch-icon.png"):
+    shutil.copyfile(os.path.join(HERE, "..", "assets", f), os.path.join(repo, f))
 
 # Startseite neu erzeugen
 subprocess.run([sys.executable, os.path.join(HERE, "build_index.py"), repo], check=True)

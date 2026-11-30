@@ -127,6 +127,9 @@ Tipp: Lege die Aufgabe nicht genau auf eine volle Stunde, dann startet sie zuver
 index.html                 Startseite (wird bei jedem Plan neu erzeugt)
 bring.html                 Brückenseite, die die Bring!-App öffnet
 .nojekyll                  GitHub Pages soll die Dateien unverändert ausliefern
+favicon.svg                Symbol im Browser-Tab
+apple-touch-icon.png       Symbol, wenn die Seite auf dem iPhone-Homescreen liegt
+robots.txt                 Bitte an Suchmaschinen, nichts aufzunehmen (siehe Datenschutz)
 2026-kw49/
   index.html               Wochenplan
   mo.html … so.html        Bring!-Importseiten je Tag
@@ -136,6 +139,7 @@ skill/bring-essensplan/    der Skill (zum Weitergeben)
   scripts/build_site.py    baut Wochenordner, Brückenseite und Startseite aus plan.json
   scripts/build_index.py   baut die Startseite aus allen Wochenordnern
   assets/vorlage.html      Vorlage der Wochenseite
+  assets/favicon.svg, assets/apple-touch-icon.png   Symbole (werden ins Repo kopiert)
 skill/bring-essensplan.zip derselbe Skill als ZIP zum Hochladen
 tools/build_index.py       Startseite von Hand neu erzeugen: python3 tools/build_index.py
 ```
@@ -151,6 +155,7 @@ python3 skill/bring-essensplan/scripts/build_site.py plan.json . 2026-kw51 https
 ## Datenschutz
 
 - Repo und Seiten sind **öffentlich**. Jeder mit dem Link kann die Pläne sehen. Die Seiten sind mit `noindex` markiert, damit Suchmaschinen sie nicht aufnehmen sollen. Eine Garantie ist das nicht.
+- Die `robots.txt` in diesem Repo wirkt nur unter einer eigenen Domain: Suchmaschinen lesen sie ausschließlich im Stamm einer Domain, bei `NAME.github.io/REPO/` also nicht. Der Skill legt deshalb keine an. Wer eine eigene Domain nutzt, kann sie aus diesem Repo übernehmen.
 - Schreib keine Namen, Alter oder anderen persönlichen Angaben in die Pläne. Die Vorgaben im Prompt der geplanten Aufgabe sind privat und landen nicht auf der Seite.
 
 ## Wenn etwas nicht klappt
